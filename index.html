@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fixed Deposit Calculator</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Segoe UI',sans-serif;
+    }
+
+    body{
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+        background:linear-gradient(135deg,#f886d9,#ffec8d,#fe85e6);
+        padding:20px;
+    }
+
+    .container{
+        width:450px;
+        background:rgba(255,255,255,0.12);
+        backdrop-filter:blur(12px);
+        border:1px solid rgba(255,255,255,0.2);
+        border-radius:20px;
+        padding:30px;
+        box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    h2{
+        text-align:center;
+        color:rgb(224, 8, 8);
+        margin-bottom:25px;
+        font-size:28px;
+    }
+
+    .slider-group{
+        margin-bottom:25px;
+    }
+
+    label{
+        display:flex;
+        justify-content:space-between;
+        color:rgb(64, 2, 2);
+        font-weight:600;
+        margin-bottom:10px;
+    }
+
+    .value{
+        color:#33110a;
+        font-weight:bold;
+    }
+
+    input[type="range"]{
+        width:100%;
+        height:8px;
+        border-radius:10px;
+        appearance:none;
+        background:#e6c7bb;
+        outline:none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb{
+        appearance:none;
+        width:20px;
+        height:20px;
+        border-radius:50%;
+        background:#0961ef;
+        cursor:pointer;
+        box-shadow:0 0 10px rgba(59,130,246,0.7);
+    }
+
+    input[type="range"]::-moz-range-thumb{
+        width:20px;
+        height:20px;
+        border-radius:50%;
+        background:#dff30d;
+        border:none;
+        cursor:pointer;
+    }
+
+    button{
+        width:100%;
+        padding:14px;
+        border:none;
+        border-radius:12px;
+        background:#ee952f;
+        color:white;
+        font-size:16px;
+        font-weight:bold;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#1d4ed8;
+        transform:translateY(-2px);
+    }
+
+    .result{
+        margin-top:25px;
+        padding:18px;
+        background:rgba(255,255,255,0.1);
+        border-radius:15px;
+    }
+
+    .result p{
+        color:rgb(44, 8, 8);
+        font-size:16px;
+        margin:12px 0;
+        display:flex;   
+        justify-content:space-between;
+    }
+
+    .result span{
+        color:#410505;
+        font-weight:bold;
+    }
+
+    .footer{
+        text-align:center;
+        margin-top:20px;
+        color:#cbd5e1;
+        font-size:13px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Fixed Deposit Calculator</h2>
+
+    <div class="slider-group">
+        <label>
+            Principal Amount
+            <span class="value">₹<span id="pValue">1000</span></span>
+        </label>
+
+        <input type="range"
+               id="principal"
+               min="1000"
+               max="1000000"
+               step="1000"
+               value="1000"
+               oninput="updateValues()">
+    </div>
+
+    <div class="slider-group">
+        <label>
+            Interest Rate
+            <span class="value"><span id="rValue">1</span>%</span>
+        </label>
+
+        <input type="range"
+               id="rate"
+               min="1"
+               max="18"
+               step="0.1"
+               value="1"
+               oninput="updateValues()">
+    </div>
+
+    <div class="slider-group">
+        <label>
+            Time Period
+            <span class="value"><span id="tValue">1</span> Years</span>
+        </label>
+
+        <input type="range"
+               id="time"
+               min="1"
+               max="65"
+               step="1"
+               value="1"
+               oninput="updateValues()">
+    </div>
+
+    <button onclick="calculateFD()">
+        Calculate Amount
+    </button>
+
+    <div class="result">
+        <p>
+            Investment Amount
+            <span id="invest">₹1,000</span>
+        </p>
+
+        <p>
+            Interest Earned
+            <span id="interest">₹0</span>
+        </p>
+
+        <p>
+            Maturity Amount
+            <span id="maturity">₹0</span>
+        </p>
+    </div>
+
+    <div class="footer">
+        FD Calculator using Compound Interest
+    </div>
+
+</div>
+
+<script>
+function updateValues(){
+    document.getElementById("pValue").innerText =
+        Number(document.getElementById("principal").value).toLocaleString();
+
+    document.getElementById("rValue").innerText =
+        document.getElementById("rate").value;
+
+    document.getElementById("tValue").innerText =
+        document.getElementById("time").value;
+}
+
+function calculateFD(){
+
+    let P = parseFloat(document.getElementById("principal").value);
+    let R = parseFloat(document.getElementById("rate").value);
+    let T = parseFloat(document.getElementById("time").value);
+
+    let maturity = P * Math.pow((1 + R/100), T);
+    let interest = maturity - P;
+
+    document.getElementById("invest").innerText =
+        "₹" + P.toLocaleString();
+
+    document.getElementById("interest").innerText =
+        "₹" + interest.toFixed(2);
+
+    document.getElementById("maturity").innerText =
+        "₹" + maturity.toFixed(2);
+}
+
+calculateFD();
+</script>
+
+</body>
+</html>
